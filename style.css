@@ -1,0 +1,67 @@
+*/
+:root {
+  --bg: #000;
+  --digit: #333;      /* dark grey number keys   */
+  --fn: #a5a5a5;      /* light grey top row      */
+  --op: #ff9f0a;      /* orange operator column  */
+  --key-size: 80px;
+  --gap: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;               /* flexbox centers the calculator */
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+.calculator {
+  width: calc(var(--key-size) * 4 + var(--gap) * 3);
+}
+
+.display {
+  color: #fff;
+  font-size: 80px;
+  font-weight: 300;
+  text-align: right;
+  padding: 0 10px 10px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* CSS Grid: 4 columns of equal size = the keypad */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, var(--key-size));
+  gap: var(--gap);
+}
+
+.key {
+  height: var(--key-size);
+  border: none;
+  border-radius: 50%;          /* makes the buttons round */
+  background: var(--digit);
+  color: #fff;
+  font-size: 32px;
+  cursor: pointer;
+  transition: filter 0.1s;
+}
+.key:active { filter: brightness(1.4); }   /* flash when pressed */
+
+.fn { background: var(--fn); color: #000; }
+.op { background: var(--op); font-size: 38px; }
+
+/* The selected operator turns white with orange text */
+.op.selected { background: #fff; color: var(--op); }
+
+/* The 0 key spans two columns and becomes a pill shape */
+.zero {
+  grid-column: span 2;
+  border-radius: 40px;
+  text-align: left;
+  padding-left: 30px;
